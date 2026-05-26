@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050508;
+  --foreground: #f5f0eb;
+  --accent: #ff4d8d;
+  --accent-secondary: #00f5ff;
+  --gold: #d4af37;
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --neon-pink: #ff10f0;
+  --neon-cyan: #00f5ff;
+  --sakura: #ffb7c5;
+  --samurai-red: #8b0000;
+}
+
+.light {
+  --background: #f8f6f3;
+  --foreground: #0a0a0f;
+  --glass: rgba(0, 0, 0, 0.03);
+  --glass-border: rgba(0, 0, 0, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-gold: var(--gold);
+  --color-sakura: var(--sakura);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-cyan: var(--neon-cyan);
+  --font-sans: var(--font-syne);
+  --font-display: var(--font-syne);
+  --font-jp: var(--font-noto-jp);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-syne), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-jp {
+  font-family: var(--font-noto-jp), sans-serif;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.neon-text {
+  text-shadow:
+    0 0 10px var(--neon-pink),
+    0 0 20px var(--neon-pink),
+    0 0 40px rgba(255, 16, 240, 0.5);
+}
+
+.neon-border {
+  box-shadow:
+    0 0 5px var(--neon-cyan),
+    0 0 15px rgba(0, 245, 255, 0.3),
+    inset 0 0 5px rgba(0, 245, 255, 0.1);
+}
+
+.gradient-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(255, 77, 141, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(0, 245, 255, 0.1), transparent),
+    radial-gradient(ellipse 50% 60% at 50% 80%, rgba(212, 175, 55, 0.08), transparent),
+    var(--background);
+}
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-cyan));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-glow:hover::before {
+  opacity: 1;
+}
+
+.btn-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(255, 77, 141, 0.4);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes float-sakura {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.sakura-petal {
+  animation: float-sakura linear infinite;
+  will-change: transform, opacity;
+}
+
+.page-transition {
+  animation: fadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 60%
+  );
+  background-size: 200% 100%;
+}
+
+.product-card:hover .product-card-shine {
+  animation: shine 0.8s ease;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
